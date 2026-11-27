@@ -1,0 +1,30 @@
+# This is a Declarative Automation Bundle definition for Test.
+# The Databricks extension requires databricks.yml configuration file.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
+bundle:
+  name: Test
+
+include:
+  - resources/*.yml
+
+# Only upload what the job needs, not the local venv/caches.
+sync:
+  exclude:
+    - .venv
+    - "**/__pycache__"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-0e3d068a-f7a9.cloud.databricks.com
+    # Note: development mode always PAUSES triggers. Use dev to test with manual runs
+    # ("databricks bundle run bronze_ingest"); deploy to prod for the live file trigger.
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-0e3d068a-f7a9.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}

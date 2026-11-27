@@ -1,0 +1,7 @@
+skills/
+__pycache__/
+*.py[cod]
+
+.databricks/
+.venv/
+.vscode/
